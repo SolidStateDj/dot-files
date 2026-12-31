@@ -2,7 +2,7 @@
 ---- VARIABLES ----
 -------------------
 
--- Set programs that you use
+---- PROGRAMS -----
 editor = "nvim"
 browser = "firefox"
 browser_private = "firefox --private"
@@ -10,4 +10,7 @@ terminal = "kitty"
 fileManager = "thunar"
 launcher = "fuzzel"
 menu = "hyprlauncher"
-discord_client = "vestkop"
+discordClient = "sunbird"
+emailClient = "thunderbird"
+
+---- UTILITY ------

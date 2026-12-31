@@ -43,10 +43,10 @@ hl.on("monitor.added", function(monitor)
 end)
 
 local workspace_programs = {
-	["1"] = { "firefox", {} },
-	["2"] = { "vesktop", {} },
-	["9"] = { "thunderbird", {} },
-	["10"] = { "steam", {} },
+	["1"] = { browser, {} },
+	["2"] = { discordClient, {} },
+	["9"] = { emailClient, {} },
+	["10"] = { "steam -silent", {} },
 }
 
 hl.on("workspace.created", function(ws)
