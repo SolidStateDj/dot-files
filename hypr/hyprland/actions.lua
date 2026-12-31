@@ -14,13 +14,13 @@ end
 
 local actions = {}
 
-local function launch(command)
+local function launch_app(command)
 	return function()
 		hl.exec_cmd(command)
 	end
 end
 
-local function after_panel(callback, delay)
+local function after_panel_closes(callback, delay)
 	return function()
 		hl.exec_cmd("swaync-client -cp")
 		hl.timer(callback, { timeout = delay or 250, type = "oneshot" })
@@ -49,12 +49,12 @@ local function menu(name, prompt, items)
 		.. 'hyprctl dispatch "quick_actions.'
 		.. name
 		.. '[$choice]"'
-	return launch(command)
+	return launch_app(command)
 end
 
 local cancel = { "Cancel", function() end }
 local function confirm(name, label, command)
-	return { label, menu(name, label .. "?", { cancel, { label, launch(command) } }) }
+	return { label, menu(name, label .. "?", { cancel, { label, launch_app(command) } }) }
 end
 
 -- ===============
@@ -62,31 +62,31 @@ end
 -- ===============
 
 -- Colour Picker
-actions.pick = after_panel(launch("hyprpicker --format=hex --autocopy --notify"), 300)
+actions.pick = after_panel_closes(launch_app("hyprpicker --format=hex --autocopy --notify"), 300)
 
 -- Sleep Monitors
-actions.displays = after_panel(function()
+actions.displays = after_panel_closes(function()
 	hl.dispatch(hl.dsp.dpms({ action = "disable" }))
 end, 3000)
 
 -- Toggle Mic Mute
-actions.mic = launch("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
+actions.mic = launch_app("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
 
 -- System Monitor (Btop)
-actions.monitor = after_panel(launch("kitty --class swaync-btop -e btop"))
+actions.monitor = after_panel_closes(launch_app("kitty --class swaync-btop -e btop"))
 
 -- Do Not Disturb
-actions.dnd = launch("swaync-client -d")
+actions.dnd = launch_app("swaync-client -d")
 
 -- Appearance Menus
-actions.appearance = after_panel(menu("themes", "Appearance", {
-	{ "GTK · nwg-look", launch("nwg-look") },
-	{ "Qt 5 · qt5ct", launch("qt5ct") },
-	{ "Qt 6 · qt6ct", launch("qt6ct") },
+actions.appearance = after_panel_closes(menu("themes", "Appearance", {
+	{ "GTK · nwg-look", launch_app("nwg-look") },
+	{ "Qt 5 · qt5ct", launch_app("qt5ct") },
+	{ "Qt 6 · qt6ct", launch_app("qt6ct") },
 }))
 
 -- Session Management
-actions.session = after_panel(menu("power", "Session", {
+actions.session = after_panel_closes(menu("power", "Session", {
 	cancel,
 	confirm("logout", "Log out", "hyprshutdown -t 'Logging out…'"),
 	confirm("suspend", "Suspend", "systemctl suspend"),
