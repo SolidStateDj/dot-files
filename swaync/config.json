@@ -61,7 +61,7 @@
           "label": "Mute microphone",
           "type": "toggle",
           "command": "hyprctl dispatch quick_actions.mic",
-          "update-command": "lua $HOME/.config/hypr/hyprland/actions.lua mic-state"
+          "update-command": "lua \"$XDG_CONFIG_HOME/hypr/hyprland/tasks.lua\" mic-state"
         },
         {
           "label": "System monitor",
@@ -71,7 +71,7 @@
           "label": "Do not disturb",
           "type": "toggle",
           "command": "hyprctl dispatch quick_actions.dnd",
-          "update-command": "lua $HOME/.config/hypr/hyprland/actions.lua dnd-state"
+          "update-command": "lua \"$XDG_CONFIG_HOME/hypr/hyprland/tasks.lua\" dnd-state"
         },
         {
           "label": "Appearance",

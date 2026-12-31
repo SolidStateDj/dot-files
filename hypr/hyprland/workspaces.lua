@@ -43,9 +43,9 @@ hl.on("monitor.added", function(monitor)
 end)
 
 local workspace_programs = {
-	["1"] = { browser, {} },
-	["2"] = { discordClient, {} },
-	["9"] = { emailClient, {} },
+	["1"] = { BROWSER, {} },
+	["2"] = { DISCORD_CLIENT, {} },
+	["9"] = { EMAIL_CLIENT, {} },
 	["10"] = { "steam -silent", {} },
 }
 

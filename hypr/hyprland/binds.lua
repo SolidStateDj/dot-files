@@ -4,16 +4,27 @@ require("hyprland.variables")
 ---------------------
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local altMod = "SUPER + SHIFT"
 
--- Custom binds
+---- PROGRAMS ----
+
+-- Browser
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(BROWSER), { description = "Open a browser window." })
 hl.bind(altMod .. " + B", hl.dsp.exec_cmd(BROWSER_PRIVATE), { description = "Open a private browser window." })
+
+-- File Explorer
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FILE_MANAGER), { description = "Open a new file explorer window" })
+
+-- App Launcher
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(LAUNCHER), { description = "Open the app launcher." })
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(MENU), { description = "Launch Hyprlauncher" })
+
+-- Screenshots
 hl.bind(
 	altMod .. " + S",
-	hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'),
+	hl.dsp.exec_cmd(HYPR_TASK .. "screenshot"),
 	{ description = "Take a screenshot (rectangular selection)." }
 )
 hl.config({
@@ -42,18 +53,15 @@ hl.bind(
 	{ description = "Toggle Deafen on Discord." }
 )
 
+-- Terminal
 hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(TERMINAL), { description = "Open a new terminal window." })
 
+---- UTILITY ----
+
+-- Windows
 hl.bind(mainMod .. " + C", hl.dsp.window.close(), { description = "Force-close the focused window." })
-hl.bind(
-	mainMod .. " + M",
-	hl.dsp.exec_cmd(
-		"command -v hyprshutdown --vt 2 >/dev/null 2>&1 && hyprshutdown --vt 2|| hyprctl dispatch 'hl.dsp.exit()'"
-	)
-)
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FILE_MANAGER), { description = "Open a new file explorer window" })
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle a window floating" })
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(MENU), { description = "Launch Hyprlauncher" })
+
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Pseudotiles the focused window" })
 hl.bind(
 	mainMod .. " + J",
@@ -85,14 +93,6 @@ hl.bind(
 	{ description = "Move the focused window down" }
 )
 
--- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
-for i = 1, 10 do
-	local key = i % 10 -- 10 maps to key 0
-	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
-end
-
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 -- hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
@@ -105,7 +105,19 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Laptop multimedia keys for volume and LCD brightness
+-- Switch workspaces with mainMod + [0-9]
+-- Move active window to a workspace with mainMod + SHIFT + [0-9]
+for i = 1, 10 do
+	local key = i % 10 -- 10 maps to key 0
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+end
+
+---- SYSTEM ----
+
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(HYPR_TASK .. "logout"))
+
+-- Multimedia keys
 hl.bind(
 	"XF86AudioRaiseVolume",
 	hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
