@@ -27,11 +27,6 @@ hl.bind(
 	hl.dsp.exec_cmd(HYPR_TASK .. "screenshot"),
 	{ description = "Take a screenshot (rectangular selection)." }
 )
-hl.config({
-	input = {
-		kb_options = "ctrl:nocaps",
-	},
-})
 
 -- Nvim
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(TERMINAL .. " -e " .. EDITOR), { description = "Open editor." })
@@ -44,12 +39,12 @@ hl.bind(
 -- Discord Mute+Deafen
 hl.bind(
 	"CTRL + SHIFT + M",
-	hl.dsp.pass({ window = "class:(" .. DISCORD_CLIENT .. ")" }),
+	hl.dsp.pass({ window = "class:(" .. DISCORD_CLASS .. ")" }),
 	{ description = "Toggle Mute on Discord." }
 )
 hl.bind(
 	"CTRL + SHIFT + D",
-	hl.dsp.pass({ window = "class:(" .. DISCORD_CLIENT .. ")" }),
+	hl.dsp.pass({ window = "class:(" .. DISCORD_CLASS .. ")" }),
 	{ description = "Toggle Deafen on Discord." }
 )
 

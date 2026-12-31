@@ -1,6 +1,6 @@
 {
-  "layer": "bottom", // Waybar at top layer
-  "position": "top", // Waybar position (top|bottom|left|right)
+  "layer": "bottom",
+  "position": "top",
   "height": 34,
   "margin": "0 0 0 0",
   "spacing": 2,

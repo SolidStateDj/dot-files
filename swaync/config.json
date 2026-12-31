@@ -32,16 +32,6 @@
       "clear-all-button": true
     },
 
-    "backlight": {
-      "device": "amdgpu_bl1",
-      "label": "󰃠",
-      "min": 10
-    },
-
-    "volume": {
-      "label": ""
-    },
-
     "mpris": {
       "autohide": false,
       "blacklist": ["org.mpris.MediaPlayer2.playerctld"]
@@ -61,7 +51,7 @@
           "label": "Mute microphone",
           "type": "toggle",
           "command": "hyprctl dispatch quick_actions.mic",
-          "update-command": "lua \"$XDG_CONFIG_HOME/hypr/hyprland/tasks.lua\" mic-state"
+          "update-command": "lua \"$HOME/.config/hypr/hyprland/tasks.lua\" mic-state"
         },
         {
           "label": "System monitor",
@@ -71,7 +61,7 @@
           "label": "Do not disturb",
           "type": "toggle",
           "command": "hyprctl dispatch quick_actions.dnd",
-          "update-command": "lua \"$XDG_CONFIG_HOME/hypr/hyprland/tasks.lua\" dnd-state"
+          "update-command": "lua \"$HOME/.config/hypr/hyprland/tasks.lua\" dnd-state"
         },
         {
           "label": "Appearance",
