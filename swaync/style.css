@@ -402,9 +402,20 @@
   padding: 6px 15px;
   /* Round the visible top edge below the 38px tooltip space. */
   background:
-    radial-gradient(circle at bottom right, @background-alt 11.5px, transparent 12.5px) left 38px / 12px 12px no-repeat,
-    radial-gradient(circle at bottom left, @background-alt 11.5px, transparent 12.5px) right 38px / 12px 12px no-repeat,
-    linear-gradient(@background-alt, @background-alt) center 38px / calc(100% - 24px) 12px no-repeat,
+    radial-gradient(
+        circle at bottom right,
+        @background-alt 11.5px,
+        transparent 12.5px
+      )
+      left 38px / 12px 12px no-repeat,
+    radial-gradient(
+        circle at bottom left,
+        @background-alt 11.5px,
+        transparent 12.5px
+      )
+      right 38px / 12px 12px no-repeat,
+    linear-gradient(@background-alt, @background-alt) center 38px /
+      calc(100% - 24px) 12px no-repeat,
     linear-gradient(transparent 50px, @background-alt 50px);
 }
 
@@ -421,11 +432,11 @@
 
 /* Match the order of buttons-grid.actions in config.json. */
 .widget-buttons-grid flowboxchild:nth-child(1) button {
-  background-image: -gtk-icontheme("power-profile-power-saver-symbolic");
+  background-image: -gtk-icontheme("color-select-symbolic");
 }
 
 .widget-buttons-grid flowboxchild:nth-child(2) button {
-  background-image: -gtk-icontheme("video-display-symbolic");
+  background-image: -gtk-icontheme("weather-clear-night-symbolic");
 }
 
 .widget-buttons-grid flowboxchild:nth-child(3) button {
@@ -445,7 +456,7 @@
 }
 
 .widget-buttons-grid flowboxchild:nth-child(7) button {
-  background-image: -gtk-icontheme("system-log-out-symbolic");
+  background-image: -gtk-icontheme("system-shutdown-symbolic");
 }
 
 .widget-buttons-grid button:hover {
@@ -453,8 +464,12 @@
 }
 
 .widget-buttons-grid button:checked {
-  background-color: @text;
+  background-color: @urgent;
   color: @background;
+}
+
+.widget-buttons-grid flowboxchild:nth-child(5) button:checked {
+  background-color: #c6a0f6;
 }
 
 /* Float the existing action label above its icon without resizing the row. */

@@ -69,6 +69,14 @@ hl.window_rule({ match = { class = "vesktop" }, workspace = "2" })
 
 -- Floating
 
+hl.window_rule({
+	name = "swaync-system-monitor",
+	match = { class = "^swaync-btop$" },
+	float = true,
+	center = true,
+	size = { "(monitor_w*0.65)", "(monitor_h*0.65)" },
+})
+
 hl.window_rule({ match = { class = "^(pavucontrol)$" }, float = true })
 hl.window_rule({
 	match = { class = "^(pavucontrol)$" },

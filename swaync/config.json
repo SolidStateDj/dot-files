@@ -50,39 +50,36 @@
     "buttons-grid": {
       "actions": [
         {
-          "label": "Quiet mode",
-          "type": "toggle",
-          "command": "bash -c $HOME/.config/swaync/scripts/quiet.sh",
-          "update-command": "bash -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && $HOME/.config/swaync/scripts/update_quiet.sh'"
+          "label": "Pick color",
+          "command": "hyprctl dispatch quick_actions.pick"
         },
         {
-          "label": "Keep awake",
-          "type": "toggle",
-          "command": "bash -c $HOME/.config/swaync/scripts/inhibit.sh",
-          "update-command": "bash -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && $HOME/.config/swaync/scripts/update_inhibit.sh'"
+          "label": "Go to sleep (3s)",
+          "command": "hyprctl dispatch quick_actions.displays"
         },
         {
           "label": "Mute microphone",
           "type": "toggle",
-          "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
-          "update-command": "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -qF '[MUTED]' && echo true || echo false"
+          "command": "hyprctl dispatch quick_actions.mic",
+          "update-command": "lua $HOME/.config/hypr/hyprland/actions.lua mic-state"
         },
         {
           "label": "System monitor",
-          "command": "hyprctl dispatch exec kitty -- -e htop ; swaync-client -cp"
+          "command": "hyprctl dispatch quick_actions.monitor"
         },
         {
           "label": "Do not disturb",
           "type": "toggle",
-          "command": "swaync-client -d"
+          "command": "hyprctl dispatch quick_actions.dnd",
+          "update-command": "lua $HOME/.config/hypr/hyprland/actions.lua dnd-state"
         },
         {
           "label": "Appearance",
-          "command": "hyprctl dispatch exec nwg-look ; swaync-client -cp"
+          "command": "hyprctl dispatch quick_actions.appearance"
         },
         {
-          "label": "Log out",
-          "command": "hyprshutdown -t 'Killing John Lennon...'"
+          "label": "Session",
+          "command": "hyprctl dispatch quick_actions.session"
         }
       ]
     }
