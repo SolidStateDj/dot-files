@@ -9,3 +9,12 @@ vim.opt.foldmethod = "expr"
 -- Enable the option to require a Prettier config file
 -- If no prettier config file is found, the formatter will not be used
 vim.g.lazyvim_prettier_needs_config = false
+
+-- Enable this for rust_glancer support
+-- vim.lsp.config("rust_glancer", {
+--   init_options = {
+--     diagnostics = {
+--       onSave = true,
+--     },
+--   },
+-- })
