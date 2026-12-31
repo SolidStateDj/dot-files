@@ -117,7 +117,8 @@ tooltip label {
 }
 
 #clock,
-#custom-cava,
+#custom-music-note,
+#cava,
 #battery,
 #cpu,
 #memory,
@@ -139,10 +140,15 @@ tooltip label {
 /* -----------------------------------------------------------------------------
    * Module styles
    * -------------------------------------------------------------------------- */
-#custom-cava {
+#custom-music-note,
+#cava {
   color: @mauve;
   font-family: "Lilex";
   font-size: 14px;
+}
+
+#cava {
+  padding-right: 4px;
 }
 
 #custom-notification {

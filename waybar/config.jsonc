@@ -16,7 +16,8 @@
     ],
 
     "modules-right": [
-        "custom/cava",
+        "custom/music-note",
+        "cava",
         "wireplumber",
         "tray",
         "clock", 

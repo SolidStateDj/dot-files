@@ -154,25 +154,42 @@
         "escape": true
     },
 
-    "custom/cava": {
-        "exec": "~/.config/waybar/scripts/cava.sh",
-        "format": "♪ {}",
-        "on-click-middle": "playerctl play-pause",
-        "on-click-right": "playerctl next",
-        "on-click": "playerctl previous",
-        "exec-on-event": false
-    },
 
-    // "custom/media": {
-    //     "format": "{icon} {}",
-    //     "return-type": "json",
-    //     "max-length": 40,
-    //     "format-icons": {
-    //         "spotify": "",
-    //         "default": "🎜"
-    //     },
-    //     "escape": true,
-    //     "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-    //     // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
-    // }
+  // Native CAVA only renders the bars.
+  "custom/music-note": {
+    "format": "♪",
+    "tooltip": false,
+    "on-click": "playerctl previous",
+    "on-click-middle": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+  },
+
+  "cava": {
+    "method": "pipewire",
+    "source": "auto",
+    "framerate": 90,
+    "bars": 14,
+    "autosens": 1,
+    "stereo": true,
+    "bar_delimiter": 0,
+    "format-icons": ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"],
+    "sleep_timer": 5,
+    "format_silent": "▁▁▁▁▁▁▁▁▁▁▁▁▁▁",
+    "on-click": "playerctl previous",
+    "on-click-middle": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+  },
+
+  // "custom/media": {
+  //     "format": "{icon} {}",
+  //     "return-type": "json",
+  //     "max-length": 40,
+  //     "format-icons": {
+  //         "spotify": "",
+  //         "default": "🎜"
+  //     },
+  //     "escape": true,
+  //     "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
+  //     // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+  // }
 }
