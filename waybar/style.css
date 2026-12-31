@@ -147,6 +147,19 @@ tooltip label {
   font-size: 14px;
 }
 
+#media, #media *:not(label) {
+  padding: 0;
+}
+
+#custom-music-note {
+  margin-right: 2px;
+}
+
+#mpris {
+  color: @text;
+  padding-right: 10px;
+}
+
 #cava {
   padding-right: 4px;
 }
@@ -295,12 +308,6 @@ tooltip label {
   margin-left: 5px;
   margin-right: 15px;
   padding: 5px 10px;
-}
-
-#custom-media {
-  min-width: 100px;
-  min-height: 14px;
-  margin-top: 4px;
 }
 
 #window {

@@ -8,14 +8,12 @@
     "cpu",
     "memory",
     "temperature",
-    // "custom/media"
   ],
 
   "modules-center": ["hyprland/workspaces"],
 
   "modules-right": [
-    "custom/music-note",
-    "cava",
+    "group/media",
     "wireplumber",
     "tray",
     "clock",

@@ -154,6 +154,36 @@
     "escape": true,
   },
 
+  // Reveal track details to the left without moving the note or the visualiser.
+  "group/media": {
+    "orientation": "horizontal",
+    "modules": ["group/visualiser", "mpris"],
+    "drawer": {
+      "transition-left-to-right": false,
+      "transition-duration": 180,
+      "reveal-delay": 200,
+    },
+  },
+
+  "group/visualiser": {
+    "orientation": "horizontal",
+    "modules": ["custom/music-note", "cava"],
+  },
+
+  "mpris": {
+    "player": "playerctld",
+    "interval": 1,
+    "format": "{dynamic}",
+    "dynamic-order": ["artist", "title", "position", "length"],
+    "dynamic-separator": " — ",
+    "artist-len": 22,
+    "title-len": 36,
+    "tooltip-format": "<b>{player}</b> · {status}\n{dynamic}\n{album}",
+    "on-click": "playerctl previous",
+    "on-click-middle": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+  },
+
   // Native CAVA only renders the bars.
   "custom/music-note": {
     "format": "♪",
@@ -178,17 +208,4 @@
     "on-click-middle": "playerctl play-pause",
     "on-click-right": "playerctl next",
   },
-
-  // "custom/media": {
-  //     "format": "{icon} {}",
-  //     "return-type": "json",
-  //     "max-length": 40,
-  //     "format-icons": {
-  //         "spotify": "",
-  //         "default": "🎜"
-  //     },
-  //     "escape": true,
-  //     "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
-  //     // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
-  // }
 }
