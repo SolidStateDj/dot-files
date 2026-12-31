@@ -7,7 +7,6 @@ hl.workspace_rule({
 	workspace = "9",
 	monitor = monitor_1,
 	persistent = true,
-	on_created_empty = 'hl.dsp.exec_cmd("thunderbird", { silent = true })',
 })
 
 -- Monitor 2
@@ -25,7 +24,6 @@ hl.workspace_rule({
 	workspace = "10",
 	monitor = monitor_2,
 	persistent = true,
-	on_created_empty = 'hl.dsp.exec_cmd("steam", { silent = true })',
 })
 
 hl.on("monitor.added", function(monitor)
@@ -42,4 +40,34 @@ hl.on("monitor.added", function(monitor)
 		hl.dsp.workspace.move({ 8, monitor_2 })
 		hl.dsp.workspace.move({ 10, monitor_2 })
 	end
+end)
+
+local workspace_programs = {
+	["1"] = { "firefox", {} },
+	["2"] = { "vesktop", {} },
+	["9"] = { "thunderbird", {} },
+	["10"] = { "steam", {} },
+}
+
+hl.on("workspace.created", function(ws)
+	if not ws.is_empty then
+		return
+	end
+
+	local program = workspace_programs[ws.addressable_name]
+	if not program then
+		return
+	end
+
+	local cmd, rules = table.unpack(program)
+
+	-- Shallow-copy the rules table
+	-- Without the copy, it would modify the original table in workspace_programs
+	local shallow_rules = {}
+	for k, v in pairs(rules) do
+		shallow_rules[k] = v
+	end
+	shallow_rules.workspace = ws.addressable_name .. " silent"
+
+	hl.exec_cmd(cmd, shallow_rules)
 end)

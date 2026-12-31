@@ -47,7 +47,7 @@ hl.window_rule({
 
 hl.window_rule({ match = { class = "^(steam)$" }, workspace = "10" })
 hl.window_rule({ match = { class = "^(org.mozilla.Thunderbird)$" }, workspace = "9" })
-hl.window_rule({ match = { initial_title = "^(Discord)$" }, workspace = "2" })
+hl.window_rule({ match = { class = "vesktop" }, workspace = "2" })
 
 -- Floating
 

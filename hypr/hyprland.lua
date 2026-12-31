@@ -1,5 +1,5 @@
 require("hyprland/general")
-require("hyprland.autostart")
+require("hyprland/autostart")
 require("hyprland/env")
 require("hyprland/binds")
 require("hyprland/animations")

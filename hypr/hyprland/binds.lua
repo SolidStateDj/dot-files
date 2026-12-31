@@ -16,6 +16,11 @@ hl.bind(
 	hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'),
 	{ description = "Take a screenshot (rectangular selection)." }
 )
+hl.config({
+	input = {
+		kb_options = "ctrl:nocaps",
+	},
+})
 
 -- Nvim
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e " .. editor), { description = "Open editor." })
