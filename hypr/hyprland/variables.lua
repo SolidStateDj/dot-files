@@ -3,14 +3,18 @@
 -------------------
 
 ---- PROGRAMS -----
-editor = "nvim"
-browser = "firefox"
-browser_private = "firefox --private"
-terminal = "kitty"
-fileManager = "thunar"
-launcher = "fuzzel"
-menu = "hyprlauncher"
-discordClient = "sunbird"
-emailClient = "thunderbird"
+EDITOR = "nvim"
+BROWSER = "firefox"
+BROWSER_PRIVATE = "firefox --private"
+TERMINAL = "kitty"
+FILE_MANAGER = "thunar"
+LAUNCHER = "fuzzel"
+MENU = "hyprlauncher"
+DISCORD_CLIENT = "sunbird"
+EMAIL_CLIENT = "thunderbird"
 
----- UTILITY ------
+---- DIRECTORIES ------
+HOME_PATH = os.getenv("HOME")
+WORK_PATH = os.getenv("HOME") .. "/Code/Work/fsl_libs/"
+CODE_PATH = os.getenv("HOME") .. "/Code/"
+CONFIG_PATH = (os.getenv("XDG_CONFIG_HOME")) or (os.getenv("HOME") .. "/.config")

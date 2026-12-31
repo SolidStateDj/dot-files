@@ -45,7 +45,9 @@ local function menu(name, prompt, items)
 	actions[name] = callbacks
 	local command = "choice=$(printf '%s\\n' "
 		.. table.concat(labels, " ")
-		.. " | fuzzel --dmenu --only-match --index --width=32 --lines="
+		.. " | "
+		.. LAUNCHER
+		.. " --dmenu --only-match --index --width=32 --lines="
 		.. #items
 		.. " --prompt="
 		.. quote(prompt .. "  ")
@@ -78,7 +80,7 @@ end, 3000)
 actions.mic = launch_app("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
 
 -- System Monitor (Btop)
-actions.monitor = after_panel_closes(launch_app("kitty --class swaync-btop -e btop"))
+actions.monitor = after_panel_closes(launch_app(TERMINAL .. " --class swaync-btop -e btop"))
 
 -- Do Not Disturb
 actions.dnd = launch_app("swaync-client -d -sw")
@@ -93,6 +95,17 @@ actions.dnd_external = launch_app([[
 
 -- Appearance Menus
 actions.appearance = after_panel_closes(menu("themes", "Appearance", {
+	{
+		"Hyprland · " .. EDITOR,
+		launch_app(
+			TERMINAL
+				.. " --class swaync-hyprland-appearance -e "
+				.. EDITOR
+				.. " "
+				.. CONFIG_PATH
+				.. "/hypr/hyprland/general.lua"
+		),
+	},
 	{ "GTK · nwg-look", launch_app("nwg-look") },
 	{ "Qt 5 · qt5ct", launch_app("qt5ct") },
 	{ "Qt 6 · qt6ct", launch_app("qt6ct") },

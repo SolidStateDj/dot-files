@@ -8,9 +8,9 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local altMod = "SUPER + SHIFT"
 
 -- Custom binds
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser), { description = "Open a browser window." })
-hl.bind(altMod .. " + B", hl.dsp.exec_cmd(browser_private), { description = "Open a private browser window." })
-hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(launcher), { description = "Open the app launcher." })
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(BROWSER), { description = "Open a browser window." })
+hl.bind(altMod .. " + B", hl.dsp.exec_cmd(BROWSER_PRIVATE), { description = "Open a private browser window." })
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(LAUNCHER), { description = "Open the app launcher." })
 hl.bind(
 	altMod .. " + S",
 	hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'),
@@ -23,28 +23,37 @@ hl.config({
 })
 
 -- Nvim
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(terminal .. " -e " .. editor), { description = "Open editor." })
-local work = terminal .. " -e " .. editor .. ' ~/Code/Work/fsl_libs/ -c "cd ~/Code/Work/fsl_libs/"'
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(work), { description = "Open editor in work repo." })
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(TERMINAL .. " -e " .. EDITOR), { description = "Open editor." })
+hl.bind(
+	mainMod .. " + W",
+	hl.dsp.exec_cmd(TERMINAL .. " -e " .. EDITOR .. " " .. WORK_PATH),
+	{ description = "Open editor in work repo." }
+)
 
 -- Discord Mute+Deafen
-hl.bind("CTRL + SHIFT + M", hl.dsp.pass({ window = "class:(vesktop)" }), { description = "Toggle Mute on Vesktop." })
-hl.bind("CTRL + SHIFT + D", hl.dsp.pass({ window = "class:(vesktop)" }), { description = "Toggle Deafen on Vesktop." })
+hl.bind(
+	"CTRL + SHIFT + M",
+	hl.dsp.pass({ window = "class:(" .. DISCORD_CLIENT .. ")" }),
+	{ description = "Toggle Mute on Discord." }
+)
+hl.bind(
+	"CTRL + SHIFT + D",
+	hl.dsp.pass({ window = "class:(" .. DISCORD_CLIENT .. ")" }),
+	{ description = "Toggle Deafen on Discord." }
+)
 
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(terminal), { description = "Open a new terminal window." })
+hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(TERMINAL), { description = "Open a new terminal window." })
 
-local closeWindowBind =
-	hl.bind(mainMod .. " + C", hl.dsp.window.close(), { description = "Force-close the focused window." })
--- closeWindowBind:set_enabled(false)
+hl.bind(mainMod .. " + C", hl.dsp.window.close(), { description = "Force-close the focused window." })
 hl.bind(
 	mainMod .. " + M",
 	hl.dsp.exec_cmd(
 		"command -v hyprshutdown --vt 2 >/dev/null 2>&1 && hyprshutdown --vt 2|| hyprctl dispatch 'hl.dsp.exit()'"
 	)
 )
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { description = "Open a new file explorer window" })
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(FILE_MANAGER), { description = "Open a new file explorer window" })
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle a window floating" })
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu), { description = "Launch Hyprlauncher" })
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(MENU), { description = "Launch Hyprlauncher" })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo(), { description = "Pseudotiles the focused window" })
 hl.bind(
 	mainMod .. " + J",
