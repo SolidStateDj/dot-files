@@ -16,9 +16,11 @@
 !nvim*
 !nvim/**
 
+!swaync*
+!swaync/**
+
 !tmux*
 !tmux/**
 
 !waybar*
 !waybar/**
-
