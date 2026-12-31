@@ -42,6 +42,24 @@ hl.window_rule({
 	fullscreen = true,
 	content = "game",
 })
+hl.window_rule({
+	name = "MCDungeonsII",
+	match = {
+		class = "steam_app_1912410",
+	},
+	monitor = monitor_1,
+	content = "game",
+})
+hl.window_rule({
+	name = "Deadlock",
+	match = {
+		class = "steam_app_1422450",
+	},
+	monitor = monitor_1,
+	content = "game",
+	fullscreen = true,
+	workspace = "5",
+})
 
 -- Workspaces
 
