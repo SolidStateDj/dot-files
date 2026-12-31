@@ -5,7 +5,12 @@ if not hl then
 		source:close()
 		print(volume:find("[MUTED]", 1, true) ~= nil)
 	elseif arg[1] == "dnd-state" then
-		os.exit(os.execute("swaync-client -D"))
+		local client = assert(io.popen("swaync-client -D -sw"))
+		local state = client:read("a")
+		if not client:close() then
+			os.exit(1)
+		end
+		print(state:match("^true%s*$") ~= nil)
 	else
 		os.exit(2)
 	end
@@ -76,7 +81,15 @@ actions.mic = launch_app("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")
 actions.monitor = after_panel_closes(launch_app("kitty --class swaync-btop -e btop"))
 
 -- Do Not Disturb
-actions.dnd = launch_app("swaync-client -d")
+actions.dnd = launch_app("swaync-client -d -sw")
+
+-- Do Not Disturb (called from outside the SwayNC menu)
+actions.dnd_external = launch_app([[
+	swaync-client -d -sw || exit 1
+	if busctl --user call org.erikreider.swaync.cc /org/erikreider/swaync/cc org.erikreider.swaync.cc GetVisibility | grep -qx 'b true'; then
+		swaync-client -cp -op -sw
+	fi
+]])
 
 -- Appearance Menus
 actions.appearance = after_panel_closes(menu("themes", "Appearance", {
@@ -88,10 +101,10 @@ actions.appearance = after_panel_closes(menu("themes", "Appearance", {
 -- Session Management
 actions.session = after_panel_closes(menu("power", "Session", {
 	cancel,
-	confirm("logout", "Log out", "hyprshutdown -t 'Logging out…'"),
+	confirm("logout", "Logout", "hyprshutdown -t 'Logging out…'"),
 	confirm("suspend", "Suspend", "systemctl suspend"),
 	confirm("restart", "Restart", "systemctl reboot"),
-	confirm("shutdown", "Shut down", "systemctl poweroff"),
+	confirm("shutdown", "Shutdown", "systemctl poweroff"),
 }))
 
 return actions

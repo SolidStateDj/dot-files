@@ -1,14 +1,10 @@
 {
   "layer": "bottom", // Waybar at top layer
   "position": "top", // Waybar position (top|bottom|left|right)
+  "height": 34,
   "margin": "0 0 0 0",
   "spacing": 2,
-  "modules-left": [
-    "network",
-    "cpu",
-    "memory",
-    "temperature",
-  ],
+  "modules-left": ["network", "cpu", "memory", "temperature"],
 
   "modules-center": ["hyprland/workspaces"],
 
