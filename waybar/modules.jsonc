@@ -160,7 +160,7 @@
         "format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
 
-    "pulseaudio": {
+    "wireplumber": {
         // "scroll-step": 1, // %, can be a float
         "format": "{volume}% {icon} {format_source}",
         "format-bluetooth": "{volume}% {icon} {format_source}",
@@ -168,15 +168,7 @@
         "format-muted": "{volume} 🔇 {format_source}",
         "format-source": "",
         "format-source-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
-        },
+        "format-icons": ["", "", ""],
         "on-click": "pavucontrol"
     },
 
@@ -208,7 +200,8 @@
         "format": "♪ {}",
         "on-click-middle": "playerctl play-pause",
         "on-click-right": "playerctl next",
-        "on-click-left": "playerctl previous"
+        "on-click": "playerctl previous",
+        "exec-on-event": false
     },
 
     // "custom/media": {

@@ -24,7 +24,7 @@ autosense = 0
 sensitivity = 100
 
 [input]
-method = pulse
+method = pipewire
 source = auto
 
 [output]

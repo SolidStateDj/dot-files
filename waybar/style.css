@@ -128,7 +128,7 @@ tooltip label {
 #custom-keyboard-layout,
 #backlight,
 #network,
-#pulseaudio,
+#wireplumber,
 #mode,
 #tray,
 #custom-power,
@@ -261,13 +261,13 @@ tooltip label {
   /* border-bottom: 2px solid #bf616a; */
 }
 
-#pulseaudio {
+#wireplumber {
   color: @flamingo;
   padding-left: 4px;
   /* border-bottom: 2px solid @flamingo; */
 }
 
-#pulseaudio.muted {
+#wireplumber.muted {
   color: #3b4252;
   margin-left: 4px;
   /* border-bottom: 2px solid #3b4252; */
@@ -393,11 +393,11 @@ tooltip label {
       color: #bf616a;
   }
   
-  #pulseaudio {
+  #wireplumber {
       color: #b48ead;
   }
   
-  #pulseaudio.muted {
+  #wireplumber.muted {
       color: #bf616a;
   }
   

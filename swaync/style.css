@@ -10,6 +10,11 @@
 
 @define-color bg-blur rgba(0.5, 0.5, 0.5, 0.75);
 
+:root {
+  --notification-icon-size: 40px;
+  --mpris-album-art-icon-size: 110px;
+}
+
 * {
   color: @text;
   all: unset;
@@ -377,7 +382,7 @@
 }
 
 .widget-mpris-album-art {
-  border-radius: 16px;
+  border-radius: 12px;
   margin: 6px 4px;
 }
 

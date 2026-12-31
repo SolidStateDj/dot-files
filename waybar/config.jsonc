@@ -17,7 +17,7 @@
 
     "modules-right": [
         "custom/cava",
-        "pulseaudio", 
+        "wireplumber",
         "tray",
         "clock", 
         "custom/notification"
