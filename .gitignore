@@ -24,3 +24,18 @@
 
 !waybar*
 !waybar/**
+
+# Desktop theme stuff
+!/gtk-3.0/
+!/gtk-3.0/settings.ini
+!/gtk-4.0/
+!/gtk-4.0/settings.ini
+!/nwg-look/
+!/nwg-look/config
+!/qt5ct/
+!/qt5ct/qt5ct.conf
+!/qt5ct/colors/
+!/qt5ct/colors/Catppuccin-Macchiato.conf
+!/qt6ct/
+!/qt6ct/qt6ct.conf
+!/apply-appearance.sh
