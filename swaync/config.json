@@ -55,38 +55,38 @@
         "buttons-grid": {
             "actions": [
                 {
-                    "label": "󰌪",
+                    "label": "Quiet mode",
                     "type": "toggle",
                     "command": "bash -c $HOME/.config/swaync/scripts/quiet.sh",
                     "update-command": "bash -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && $HOME/.config/swaync/scripts/update_quiet.sh'"
                 },
                 {
-                    "label": "",
+                    "label": "Keep awake",
                     "type": "toggle",
                     "command": "bash -c $HOME/.config/swaync/scripts/inhibit.sh",
                     "update-command": "bash -c '[[ $SWAYNC_TOGGLE_STATE == true ]] && $HOME/.config/swaync/scripts/update_inhibit.sh'"
                 },
                 {
-                    "label": "",
+                    "label": "Mute microphone",
                     "type": "toggle",
                     "command": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
                     "update-command": "wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -qF '[MUTED]' && echo true || echo false"
                 },
                 {
-                    "label": "",
+                    "label": "System monitor",
                     "command": "hyprctl dispatch exec kitty -- -e htop ; swaync-client -cp"
                 },
                 {
-                    "label": "",
+                    "label": "Do not disturb",
                     "type": "toggle",
                     "command": "swaync-client -d"
                 },
                 {
-                    "label": "",
+                    "label": "Appearance",
                     "command": "hyprctl dispatch exec nwg-look ; swaync-client -cp"
                 },
                 {
-                    "label": "",
+                    "label": "Log out",
                     "command": "hyprshutdown -t 'Killing John Lennon...'"
                 }
             ]

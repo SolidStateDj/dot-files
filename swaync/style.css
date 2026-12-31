@@ -146,12 +146,6 @@
 .control-center-list-placeholder {
   color: @text;
   opacity: 0.5;
-  background: url("empty-bell.svg") center top / 96px 96px no-repeat;
-}
-
-/* Keep the 96px slot even when the theme lacks SwayNC's notification icon. */
-.control-center-list-placeholder > image {
-  opacity: 0;
 }
 
 .control-center .control-center-list .notification {
@@ -417,8 +411,43 @@
 }
 
 .widget-buttons-grid button > label {
-  font-size: 16px;
+  /* Keep the text as the accessible name. Draw the active GTK icon instead. */
+  font-size: 0;
+  min-width: 18px;
+  min-height: 18px;
   color: @text;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+}
+
+/* Match the order of buttons-grid.actions in config.json. */
+.widget-buttons-grid flowboxchild:nth-child(1) button > label {
+  background-image: -gtk-icontheme("power-profile-power-saver-symbolic");
+}
+
+.widget-buttons-grid flowboxchild:nth-child(2) button > label {
+  background-image: -gtk-icontheme("video-display-symbolic");
+}
+
+.widget-buttons-grid flowboxchild:nth-child(3) button > label {
+  background-image: -gtk-icontheme("microphone-sensitivity-muted-symbolic");
+}
+
+.widget-buttons-grid flowboxchild:nth-child(4) button > label {
+  background-image: -gtk-icontheme("utilities-terminal-symbolic");
+}
+
+.widget-buttons-grid flowboxchild:nth-child(5) button > label {
+  background-image: -gtk-icontheme("notifications-disabled-symbolic");
+}
+
+.widget-buttons-grid flowboxchild:nth-child(6) button > label {
+  background-image: -gtk-icontheme("preferences-desktop-appearance-symbolic");
+}
+
+.widget-buttons-grid flowboxchild:nth-child(7) button > label {
+  background-image: -gtk-icontheme("system-log-out-symbolic");
 }
 
 .widget-buttons-grid button:hover {
