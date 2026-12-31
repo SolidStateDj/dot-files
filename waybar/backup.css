@@ -99,8 +99,6 @@ window#waybar {
 }
 
 #clock,
-#custom-swap,
-#custom-background,
 #custom-cava-internal,
 #battery,
 #cpu,
@@ -128,19 +126,6 @@ window#waybar {
 #custom-cava-internal {
     border-radius: 10px;
     color: @mauve;
-}
-
-#custom-swap {
-    border-radius: 10px;
-    color: white;
-    margin-left: 15px;
-}
-
-#custom-background {
-    border-radius: 0px 10px 10px 0px;
-    background-color: @base;
-    color: white;
-    padding: 5px 14px 5px 5px;
 }
 
 #clock {

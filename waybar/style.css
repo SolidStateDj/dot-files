@@ -117,15 +117,12 @@ tooltip label {
 }
 
 #clock,
-#custom-swap,
-#custom-background,
 #custom-cava,
 #battery,
 #cpu,
 #memory,
 #idle_inhibitor,
 #temperature,
-#custom-keyboard-layout,
 #backlight,
 #network,
 #wireplumber,
@@ -179,18 +176,6 @@ tooltip label {
 #mpd.4 {
   background-color: @base;
   font-size: 14px;
-}
-
-#custom-swap {
-  color: @base;
-  margin-left: 10px;
-  background-color: @mauve;
-}
-
-#custom-background {
-  background-color: @base;
-  color: white;
-  padding: 4px 14px 4px 5px;
 }
 
 #clock {
@@ -323,12 +308,6 @@ tooltip label {
 
 #mode {
   margin-bottom: 3px;
-}
-
-#custom-keyboard-layout {
-  color: @peach;
-  /* border-bottom: 2px solid @peach; */
-  margin-right: 10px;
 }
 
 /* window#waybar {
