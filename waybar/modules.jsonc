@@ -1,159 +1,158 @@
 {
-    "hyprland/workspaces": {
-        // Hyprland owns persistence and monitor assignments in hyprland/workspaces.lua.
-        "all-outputs": false,
-        "sort-by": "number",
-        "format": "{name}",
-        "on-click": "activate",
-        "on-scroll-up": "hyprctl dispatch workspace r-1",
-        "on-scroll-down": "hyprctl dispatch workspace r+1"
-    },
+  "hyprland/workspaces": {
+    // Hyprland owns persistence and monitor assignments in hyprland/workspaces.lua.
+    "all-outputs": false,
+    "sort-by": "number",
+    "format": "{name}",
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace r-1",
+    "on-scroll-down": "hyprctl dispatch workspace r+1",
+  },
 
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
+  "keyboard-state": {
+    "numlock": true,
+    "capslock": true,
+    "format": "{name} {icon}",
+    "format-icons": {
+      "locked": "",
+      "unlocked": "",
     },
+  },
 
-    "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
-        "unknown-tag": "N/A",
-        "interval": 2,
-        "consume-icons": {
-            "on": " "
-        },
-        "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
-        },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
-        "state-icons": {
-            "paused": "",
-            "playing": ""
-        },
-        "tooltip-format": "MPD (connected)",
-        "tooltip-format-disconnected": "MPD (disconnected)"
+  "mpd": {
+    "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
+    "format-disconnected": "Disconnected ",
+    "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+    "unknown-tag": "N/A",
+    "interval": 2,
+    "consume-icons": {
+      "on": " ",
     },
-
-    "idle_inhibitor": {
-        "format": "{icon}",
-        "format-icons": {
-            "activated": "",
-            "deactivated": ""
-        }
+    "random-icons": {
+      "off": "<span color=\"#f53c3c\"></span> ",
+      "on": " ",
     },
-
-    "tray": {
-        // "icon-size": 21,
-        "spacing": 5
+    "repeat-icons": {
+      "on": " ",
     },
-
-    "clock": {
-        "timezone": "America/Toronto",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format": "{:%a, %d %b, %I:%M %p}"
+    "single-icons": {
+      "on": "1 ",
     },
-
-    "cpu": {
-        "format": " {usage}%",
-        "interval": 3
+    "state-icons": {
+      "paused": "",
+      "playing": "",
     },
+    "tooltip-format": "MPD (connected)",
+    "tooltip-format-disconnected": "MPD (disconnected)",
+  },
 
-    "memory": {
-        "format": " {}%"
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": "",
     },
+  },
 
-    "temperature": {
-        "hwmon-name": "k10temp",
-        "input-filename": "temp1_input",
-        "critical-threshold": 80,
-        // "format-critical": "{temperatureC}°C {icon}",
-        "format": "{icon} {temperatureC}°C",
-        "format-icons": [""]
+  "tray": {
+    // "icon-size": 21,
+    "spacing": 5,
+  },
+
+  "clock": {
+    "timezone": "America/Toronto",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "format": "{:%a, %d %b, %I:%M %p}",
+  },
+
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 3,
+  },
+
+  "memory": {
+    "format": " {}%",
+  },
+
+  "temperature": {
+    "hwmon-name": "k10temp",
+    "input-filename": "temp1_input",
+    "critical-threshold": 80,
+    // "format-critical": "{temperatureC}°C {icon}",
+    "format": "{icon} {temperatureC}°C",
+    "format-icons": [""],
+  },
+
+  "backlight": {
+    // "device": "acpi_video1",
+    "format": "{percent}% {icon}",
+    "format-icons": ["", "", "", "", "", "", "", "", ""],
+  },
+
+  "battery": {
+    "states": {
+      // "good": 95,
+      "warning": 30,
+      "critical": 15,
     },
+    "format": "{capacity}% {icon}",
+    "format-charging": "{capacity}% ",
+    "format-plugged": "{capacity}% ",
+    "format-alt": "{time} {icon}",
+    // "format-good": "", // An empty format will hide the module
+    // "format-full": "",
+    "format-icons": ["", "", "", "", ""],
+  },
 
-    "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
+  "battery#bat2": {
+    "bat": "BAT2",
+  },
+
+  "network": {
+    // "interface": "enp7s0", // (Optional) To force the use of this interface
+    "interval": 3,
+    "format-wifi": "{essid} ({signalStrength}%) ",
+    "format-ethernet": "↑{bandwidthUpBits} ↓{bandwidthDownBits}",
+    "tooltip-format": "{ifname} via {gwaddr}",
+    "format-linked": "{ifname} (No IP)",
+    "format-disconnected": "Disconnected ⚠",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+  },
+
+  "wireplumber": {
+    // "scroll-step": 1, // %, can be a float
+    "format": "{volume}% {icon} {format_source}",
+    "format-bluetooth": "{volume}% {icon} {format_source}",
+    "format-bluetooth-muted": "{icon} {format_source}",
+    "format-muted": "{volume} 🔇 {format_source}",
+    "format-source": "",
+    "format-source-muted": "",
+    "format-icons": ["", "", ""],
+    "on-click": "pavucontrol",
+  },
+
+  // Notifications (SwayNC)
+  "custom/notification": {
+    "tooltip-format": "Left: Notifications\nRight: Do not disturb",
+    "format": "{icon}",
+    "format-icons": {
+      "none": "",
+      "notification": "<span ><span foreground='red'><sup></sup><sub></sub></span></span>",
+      "dnd-notification": "<span rise='8pt'><span foreground='red'><sup></sup></span></span>",
+      "dnd-none": "",
+      "inhibited-notification": "<span rise='8pt'><span foreground='red'><sup></sup></span></span>",
+      "inhibited-none": "",
+      "dnd-inhibited-notification": "<span rise='8pt'><span foreground='red'><sup></sup></span></span>",
+      "dnd-inhibited-none": "",
     },
-
-    "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-
-    "battery#bat2": {
-        "bat": "BAT2"
-    },
-
-    "network": {
-        // "interface": "enp7s0", // (Optional) To force the use of this interface
-        "interval": 3,
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "↑{bandwidthUpBits} ↓{bandwidthDownBits}",
-        "tooltip-format": "{ifname} via {gwaddr}",
-        "format-linked": "{ifname} (No IP)",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
-    },
-
-    "wireplumber": {
-        // "scroll-step": 1, // %, can be a float
-        "format": "{volume}% {icon} {format_source}",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": "{icon} {format_source}",
-        "format-muted": "{volume} 🔇 {format_source}",
-        "format-source": "",
-        "format-source-muted": "",
-        "format-icons": ["", "", ""],
-        "on-click": "pavucontrol"
-    },
-
-    // Notifications (SwayNC)
-    "custom/notification": {
-        "tooltip-format": "Left: Notifications\nRight: Do not disturb",
-        "format": "{icon}",
-        "format-icons": {
-            "none": "",
-            "notification": "<span ><span foreground='red'><sup></sup><sub></sub></span></span>",
-            "dnd-notification": "<span rise='8pt'><span foreground='red'><sup></sup></span></span>",
-            "dnd-none": "",
-            "inhibited-notification": "<span rise='8pt'><span foreground='red'><sup></sup></span></span>",
-            "inhibited-none": "",
-            "dnd-inhibited-notification": "<span rise='8pt'><span foreground='red'><sup></sup></span></span>",
-            "dnd-inhibited-none": ""
-        },
-        "return-type": "json",
-        "exec-if": "which swaync-client",
-        "exec": "swaync-client -swb",
-        "on-click": "swaync-client -t -sw",
-        "on-click-right": "swaync-client -d -sw",
-        "max-length": 20,
-        "escape": true
-    },
-
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "max-length": 20,
+    "escape": true,
+  },
 
   // Native CAVA only renders the bars.
   "custom/music-note": {
