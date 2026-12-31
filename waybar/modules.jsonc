@@ -1,50 +1,12 @@
 {
-    "hyprland/workspaces": { 
-		"on-scroll-up": "hyprctl dispatch workspace r-1",
-		"on-scroll-down": "hyprctl dispatch workspace r+1",
-		"on-click": "activate",
-		"active-only": false,
-		"all-outputs": true,
-		"format": "{}",
-		"format-icons": {
-		  "urgent": "",
-		  "active": "",
-		  "default": ""
-		},
+    "hyprland/workspaces": {
+        // Hyprland owns persistence and monitor assignments in hyprland/workspaces.lua.
         "all-outputs": false,
         "sort-by": "number",
-        "persistent-workspaces": {
-            "1": [
-                "DP-3",
-            ],
-            "2": [
-                "DP-2",
-            ],
-            "3": [
-                "DP-3",
-            ],
-            "4": [
-                "DP-2",
-            ],
-            "5": [
-                "DP-3",
-            ],
-            "6": [
-                "DP-2",
-            ],
-            "7": [
-                "DP-3",
-            ],
-            "8": [
-                "DP-2",
-            ],
-            "9": [
-                "DP-3",
-            ],
-            "10": [
-                "DP-2",
-            ],
-        },
+        "format": "{name}",
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace r-1",
+        "on-scroll-down": "hyprctl dispatch workspace r+1"
     },
 
     "keyboard-state": {
@@ -113,11 +75,8 @@
     },
 
     "temperature": {
-        // "thermal-zone": 2,
-        // "hwmon-path": "/sys/devices/platform/asus-ec-sensors/hwmon/hwmon5/temp2_input",
-		"hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",
-		// "hwmon-path-abs": "/sys/devices/platform/asus-ec-sensors/hwmon",
-		// "input-filename": "temp2_input",
+        "hwmon-name": "k10temp",
+        "input-filename": "temp1_input",
         "critical-threshold": 80,
         // "format-critical": "{temperatureC}°C {icon}",
         "format": "{icon} {temperatureC}°C",
