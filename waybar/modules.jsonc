@@ -7,9 +7,31 @@
     "on-click": "activate",
   },
 
+  "group/tray-drawer": {
+    "orientation": "horizontal",
+    "modules": ["image#tray-toggle", "tray"],
+    "drawer": {
+      "click-to-reveal": true,
+      "start-expanded": false,
+      "transition-left-to-right": false,
+      "transition-duration": 180,
+    },
+  },
+
+  "image#tray-toggle": {
+    "path": "~/.config/waybar/chevron.svg",
+    "size": 16,
+    "tooltip": false,
+    "on-click-right": "lua5.4 \"${XDG_CONFIG_HOME:-$HOME/.config}/waybar/tray-menu.lua\"",
+  },
+
   "tray": {
     "icon-size": 16,
     "spacing": 5,
+    "icons": {
+      "sunbird": false,
+      "com.discord.libdiscord": false,
+    },
   },
 
   "clock": {

@@ -11,7 +11,7 @@
   "modules-right": [
     "group/media",
     "wireplumber",
-    "tray",
+    "group/tray-drawer",
     "clock",
     "custom/notification",
   ],
