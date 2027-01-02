@@ -69,6 +69,25 @@
     "format-alt": "{ifname}: {ipaddr}/{cidr}",
   },
 
+  "group/volume": {
+    "orientation": "horizontal",
+    "modules": ["wireplumber", "pulseaudio/slider"],
+    "drawer": {
+      "transition-left-to-right": false,
+      "transition-duration": 180,
+      "reveal-delay": 200,
+    },
+  },
+
+  // PipeWire's PulseAudio interface follows the same default output as WirePlumber.
+  "pulseaudio/slider": {
+    "target": "sink",
+    "orientation": "horizontal",
+    "max": 100,
+    "zero-on-mute": false,
+    "unmute-on-volume-change": false,
+  },
+
   "wireplumber": {
     // "scroll-step": 1, // %, can be a float
     "format": "{volume}% {icon} {format_source}",

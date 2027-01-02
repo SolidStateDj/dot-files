@@ -129,6 +129,44 @@ tooltip label {
   color: #bf616a;
 }
 
+#volume,
+#volume box,
+#volume widget,
+#volume revealer,
+#pulseaudio-slider * {
+  padding: 0;
+}
+
+#pulseaudio-slider {
+  padding: 0 8px;
+}
+
+#pulseaudio-slider trough,
+#pulseaudio-slider highlight {
+  min-height: 5px;
+  border-radius: 5px;
+  box-shadow: none;
+  background: @flamingo;
+}
+
+#pulseaudio-slider trough {
+  min-width: 112px;
+  background: @surface2;
+}
+
+#pulseaudio-slider slider {
+  min-width: 11px;
+  min-height: 11px;
+  margin: -3px;
+  background: @text;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+#pulseaudio-slider.muted highlight {
+  background: @overlay0;
+}
+
 #wireplumber {
   color: @flamingo;
   padding-left: 4px;
